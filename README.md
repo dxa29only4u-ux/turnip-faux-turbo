@@ -137,8 +137,8 @@ The A8xx recipe above plus the A722 entry, in one driver that runs on every Adre
 | **Commit date** | 2026-12-30 |
 | **Commit title** | ir3: Use cat.u32 with half sources for NIR's pack_*_2x16_split. |
 | **Build date** | 20261231 |
-| **Downloads** | X11 / AdrenoTools: 4 ZIPs · Bannerlator Wayland: 4 ZIPs · Linux runtime: 4 ZIPs |
-| **Release** | [v27.0.0-20261231-r2](https://github.com/dxa29only4u-ux/turnip-faux-turbo/releases/tag/v27.0.0-20261231-r2) |
+| **Downloads** | X11 / AdrenoTools: 5 ZIPs · Bannerlator Wayland: 5 ZIPs · Linux runtime: 5 ZIPs |
+| **Release** | [v27.0.0-20261231-r3](https://github.com/dxa29only4u-ux/turnip-faux-turbo/releases/tag/v27.0.0-20261231-r3) |
 <!-- LATEST_BUILD_END -->
 
 ---
@@ -148,7 +148,7 @@ The A8xx recipe above plus the A722 entry, in one driver that runs on every Adre
 <!-- RECENT_BUILDS_START -->
 | Tag | Date | Commit | Description | Vulkan |
 | :--- | :--- | :--- | :--- | :--- |
-| [v27.0.0-20261231-r2](https://github.com/dxa29only4u-ux/turnip-faux-turbo/releases/tag/v27.0.0-20261231-r2) | 2026-12-31 | [`58359c2`](https://gitlab.freedesktop.org/mesa/mesa/-/commit/58359c2840f33668cfa6b007a87f7e31a9552930) | ir3: Use cat.u32 with half sources for NIR's pack_*_2x16_split. | Vulkan 1.4.370 |
+| [v27.0.0-20261231-r3](https://github.com/dxa29only4u-ux/turnip-faux-turbo/releases/tag/v27.0.0-20261231-r3) | 2026-12-31 | [`58359c2`](https://gitlab.freedesktop.org/mesa/mesa/-/commit/58359c2840f33668cfa6b007a87f7e31a9552930) | ir3: Use cat.u32 with half sources for NIR's pack_*_2x16_split. | Vulkan 1.4.370 |
 <!-- RECENT_BUILDS_END -->
 
 ---
