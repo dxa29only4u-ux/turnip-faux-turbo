@@ -143,6 +143,22 @@ cpu = 'armv8'
 endian = 'little'
 EOF
 
+	# turnip-faux-turbo "Turbo" build profile (Dx29 reference recipe): ThinLTO + -O3
+	# -fno-plt and Cortex-A76 scheduling for the driver's own CPU code. Meson cross
+	# files do not reliably inherit exported CFLAGS, so bake them into built-in
+	# options. Opt-in via TURBO_OPT_FLAGS=1 so the standard legs build unchanged.
+	if [ "${TURBO_OPT_FLAGS:-0}" = "1" ]; then
+		cat >>"android-aarch64.txt" <<'EOF'
+
+[built-in options]
+c_args = ['-D__ANDROID__', '-Wno-error', '-Wno-deprecated-declarations', '-Wno-incompatible-pointer-types-discards-qualifiers', '-Wno-incompatible-pointer-types', '-O3', '-fno-plt', '-flto=thin', '-mtune=cortex-a76']
+cpp_args = ['-D__ANDROID__', '-Wno-error', '-Wno-deprecated-declarations', '-Wno-incompatible-pointer-types-discards-qualifiers', '-Wno-incompatible-pointer-types', '-O3', '-fno-plt', '-flto=thin', '-mtune=cortex-a76']
+c_link_args = ['-fuse-ld=lld', '-flto=thin']
+cpp_link_args = ['-fuse-ld=lld', '-flto=thin']
+EOF
+		echo "TURBO_OPT_FLAGS=1: ThinLTO + -O3 -fno-plt + -mtune=cortex-a76 enabled"
+	fi
+
 	cat <<EOF >"native.txt"
 [build_machine]
 c = ['ccache', 'clang']
