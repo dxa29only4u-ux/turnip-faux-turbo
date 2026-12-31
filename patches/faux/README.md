@@ -129,6 +129,17 @@ Environment knobs (debug options):
 - `IR3_SCHED_TEX` (overrides the `sched_tex_cap` prop)
 - `TU_OVERRIDE_UNCACHED_AS_CACHED` (default: the cached-coherent default on a7xx/a8xx)
 
+## A6xx performance optimization (zero-work draws)
+
+- `patches/a6xx_performance.py` is applied to the regular, 710/720-test,
+  8G2-OneUI, and Banners-AIO recipes.
+- It only removes CPU-recorded `VkDraw(vertexCount == 0)` and
+  `VkDrawIndexed(indexCount == 0)` work on compiled A6xx draw entrypoints.
+- It does not guess indirect draw counts, force GMEM/SYSMEM, or modify cache,
+  synchronization, or resource-lifetime behavior.
+- The optimization is unmeasured on hardware; no FPS gain is claimed until
+  DriverLab or equivalent on-device benchmarks are run.
+
 ## Not ported (documented divergence)
 
 These faux123 changes are deliberately not ported; Banners-Turnip keeps
