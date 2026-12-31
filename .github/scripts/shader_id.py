@@ -35,9 +35,18 @@ def counts(path):
 
 def for_the_phone(f):
     h = open(f, "rb").read(20)
-    return h[:4] == b"\x7fELF" and struct.unpack("<H", h[18:20])[0] == 183
+    if h[:4] == b"\x7fELF":
+        return struct.unpack("<H", h[18:20])[0] == 183
+    # ThinLTO builds emit LLVM bitcode (.bc) inside the .o instead of ELF, and
+    # the cross build dir has no host objects, so any non-ELF .o here was
+    # compiled for the phone and must count toward the shader id.
+    return True
 
 def digest(f):
+    if open(f, "rb").read(4) != b"\x7fELF":
+        # ThinLTO bitcode: objcopy cannot strip it, and the bytes are exactly
+        # what the final link turns into the shipped code, so hash them as-is.
+        return hashlib.sha256(Path(f).read_bytes()).hexdigest()
     with tempfile.NamedTemporaryFile() as t:
         subprocess.run([objcopy, "--strip-debug", "--remove-section=.comment", str(f), t.name], check=True)
         return hashlib.sha256(Path(t.name).read_bytes()).hexdigest()
