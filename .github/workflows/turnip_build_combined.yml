@@ -134,29 +134,29 @@ jobs:
           - variant: regular
             suffix: ""
             extra_patch: ""
-            extra_script: "patches/mr46926_d32s8_narrow.py"
+            extra_script: "patches/mr46926_d32s8_narrow.py:patches/faux/faux_turbo.py"
             meta_desc: ""
           - variant: a8xx
             suffix: "-A8xx"
             extra_patch: "patches/a8xx_gen8.patch"
-            extra_script: "patches/a825_entry.py:patches/a8xx_shared_mem.py:patches/a8xx_no_double_threadsize.py:patches/a850.py:patches/one/malu.py:patches/a8xx/kgsl_bo_reuse.py"
+            extra_script: "patches/a825_entry.py:patches/a8xx_shared_mem.py:patches/a8xx_no_double_threadsize.py:patches/a850.py:patches/one/malu.py:patches/a8xx/kgsl_bo_reuse.py:patches/faux/faux_turbo.py"
             meta_desc: "A8xx experimental Turnip driver for Snapdragon 8 Elite (A850/A840/A830/A829/A825/A812/A810). whitebelyash turnip/gen8 A8xx stack on top of Mesa main (matches tu_v29 / StevenMXZ v33). KGSL build."
           - variant: 710-720-test
             suffix: "-710-720-Test"
             extra_patch: "patches/710-720/01-u_gralloc-always-use-ubwc-detection.patch"
-            extra_script: "patches/a710-720.py"
+            extra_script: "patches/a710-720.py:patches/faux/faux_turbo.py"
             meta_desc: "EXPERIMENTAL — Adreno 710, 720, and 722 on Mesa main (710/720 upstream, A722 with hardware-captured registers) plus the UBWC gralloc fix. Unverified on real hardware — use sysmem mode. All other GPUs unaffected."
           - variant: 8g2-oneui
             suffix: "-8G2-OneUI"
             extra_patch: ""
-            extra_script: "patches/8g2_oneui.py"
+            extra_script: "patches/8g2_oneui.py:patches/faux/faux_turbo.py"
             meta_desc: "Standard A6xx/A7xx driver with the Adreno 740 (Snapdragon 8 Gen 2) UBWC flag hint turned on, to match newer system drivers such as Samsung One UI and stop UI glitches and flicker. Only for 8 Gen 2 devices on newer firmware; on others it causes the glitch. All other GPUs unaffected."
           # Banners-AIO: one driver for every Adreno. The A8xx recipe plus the A722 entry; the gates keep the
           # A8xx-wide changes on A8xx chips, the fixes are each limited to their GPUs (patches/one/).
           - variant: aio
             suffix: ""
             extra_patch: "patches/a8xx_gen8.patch"
-            extra_script: "patches/a825_entry.py:patches/a710-720.py:patches/one/one_gpu_gates.py:patches/one/one_fixes.py:patches/a8xx_no_double_threadsize.py:patches/mr46926_d32s8_narrow.py:patches/one/malu.py:patches/a8xx/kgsl_bo_reuse.py"
+            extra_script: "patches/a825_entry.py:patches/a710-720.py:patches/one/one_gpu_gates.py:patches/one/one_fixes.py:patches/a8xx_no_double_threadsize.py:patches/mr46926_d32s8_narrow.py:patches/one/malu.py:patches/a8xx/kgsl_bo_reuse.py:patches/faux/faux_turbo.py"
             meta_desc: "Banners-AIO: one Turnip driver for every Adreno (6xx, 7xx, 710/720/722, 8xx). Each GPU family keeps its own fixes."
 
     steps:
@@ -595,9 +595,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git fetch origin A8xx
-          git checkout A8xx
-          git pull --rebase origin A8xx
+          git fetch origin main
+          git checkout main
+          git pull --rebase origin main
           export BT_TAG=$(cat release-info/tag.txt)
           export BT_MESA_VERSION=$(cat release-info/mesa_version.txt)
           export BT_BUILD_DATE=$(cat release-info/build_date.txt)
@@ -612,8 +612,8 @@ jobs:
           git add README.md Mesa-commit-history.md
           git diff --staged --quiet || git commit -m "docs: update build info [$BT_TAG]"
           for i in 1 2 3; do
-            git push origin A8xx && exit 0
+            git push origin main && exit 0
             echo "push attempt $i rejected, rebasing"; sleep 5
-            git pull --rebase origin A8xx
+            git pull --rebase origin main
           done
           exit 1
