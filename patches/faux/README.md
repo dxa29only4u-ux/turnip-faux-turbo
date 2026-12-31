@@ -132,7 +132,8 @@ Environment knobs (debug options):
 ## A6xx performance optimization (zero-work draws)
 
 - `patches/a6xx_performance.py` is applied to the regular, 710/720-test,
-  8G2-OneUI, and Banners-AIO recipes.
+  and 8G2-OneUI A6xx recipes. It is not applied to the mixed AIO recipe because
+  the AIO/A8xx patches alter the direct-draw entrypoint layout.
 - It only removes CPU-recorded `VkDraw(vertexCount == 0)` and
   `VkDrawIndexed(indexCount == 0)` work on compiled A6xx draw entrypoints.
 - It does not guess indirect draw counts, force GMEM/SYSMEM, or modify cache,
