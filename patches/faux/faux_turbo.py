@@ -254,11 +254,14 @@ tu_faux_d3d_vertex_order(void)
     * kernel may truncate the process name to 15 characters, so the prefix
     * stops at "io.github.nfsm"); on the desktop builds it is the windowed
     * "NFSMW Recompiled". TU_D3D_VERTEX_ORDER=1|0 overrides. */
-   static const bool enable = [] {
+   static bool enable;
+   static bool enable_loaded = false;
+   if (!enable_loaded) {
       bool auto_enable = tu_faux_proc_is("io.github.nfsm") ||
                          tu_faux_proc_is("NFSMW Recompiled");
-      return debug_get_bool_option("TU_D3D_VERTEX_ORDER", auto_enable);
-   }();
+      enable = debug_get_bool_option("TU_D3D_VERTEX_ORDER", auto_enable);
+      enable_loaded = true;
+   }
    return enable;
 }
 
@@ -266,11 +269,14 @@ bool
 tu_faux_a650_indexed_wa(const struct fd_dev_info *info,
                         const struct fd_dev_id *id)
 {
-   static const bool enable = [] {
+   static bool enable;
+   static bool enable_loaded = false;
+   if (!enable_loaded) {
       bool auto_enable = tu_faux_proc_is("io.github.nfsm") ||
                          tu_faux_proc_is("NFSMW Recompiled");
-      return debug_get_bool_option("TU_A650IDX", auto_enable);
-   }();
+      enable = debug_get_bool_option("TU_A650IDX", auto_enable);
+      enable_loaded = true;
+   }
 
    /* FD_DEV_FEATURES=indexed_draw_invalidate_wfm=true forces it everywhere;
     * auto-detection only applies on the Adreno 650 (faux123 v1.3.0: NFSMW
@@ -446,7 +452,12 @@ ir3_faux_fs128(void)
 {
    /* turnip-faux-turbo (faux123 v1.3.x): IR3_FS128 forces fragment shaders
     * that fit the register file to double threadsize. */
-   static const bool enable = debug_get_bool_option("IR3_FS128", false);
+   static bool enable;
+   static bool enable_loaded = false;
+   if (!enable_loaded) {
+      enable = debug_get_bool_option("IR3_FS128", false);
+      enable_loaded = true;
+   }
    return enable;
 }
 
